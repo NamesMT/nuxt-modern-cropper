@@ -90,6 +90,8 @@ const cropper = useTemplateRef('cropper')
 
 Run `pnpm install` before checking a version locally. Use a higher SemVer without a leading `v` or build metadata. For example, `1.0.0-rc.10` follows `1.0.0-rc.2`.
 
+Prereleases are marked on GitHub and published to npm under `next`, leaving `latest` unchanged.
+
 Releases are version-first and manual, and run from GitHub Actions — do not tag or publish locally.
 
 1. Open **Actions → Release → Run workflow** on `main`.
