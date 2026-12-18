@@ -1,4 +1,7 @@
 overrides:
+  css-select@6>css-what: ^8.1.0
+  readdir-glob@3>minimatch: ^11.0.18
+  svgo@4>css-what: ^8.1.0
   is-core-module: npm:@nolyfill/is-core-module@^1.0.39
   isarray: npm:@nolyfill/isarray@^1.0.44
   safe-buffer: npm:@nolyfill/safe-buffer@^1.0.44
