@@ -1,6 +1,40 @@
 # Changelog
 
 
+## v2.0.0
+
+[compare changes](https://github.com/NamesMT/nuxt-modern-cropper/compare/v1.7.1...v2.0.0)
+
+### 🩹 Fixes
+
+- **release:** Validate canonical versions and order prereleases with semver ([80f7c89](https://github.com/NamesMT/nuxt-modern-cropper/commit/80f7c89))
+- **release:** Validate notes before pushing the commit and tag atomically ([59efd35](https://github.com/NamesMT/nuxt-modern-cropper/commit/59efd35))
+- ⚠️  Support Nuxt 4 SSR imports and ship typed ESM with module-builder 1 ([f76d899](https://github.com/NamesMT/nuxt-modern-cropper/commit/f76d899))
+- Patch selector parsing and glob matching in Nuxt build tools ([2333b51](https://github.com/NamesMT/nuxt-modern-cropper/commit/2333b51))
+- Mark GitHub prereleases and publish them to npm next ([80a44ac](https://github.com/NamesMT/nuxt-modern-cropper/commit/80a44ac))
+
+### 📖 Documentation
+
+- Add the working-method, conciseness and user-docs rules ([f9ef542](https://github.com/NamesMT/nuxt-modern-cropper/commit/f9ef542))
+- Add the three-tier docs convention ([c25eb28](https://github.com/NamesMT/nuxt-modern-cropper/commit/c25eb28))
+- **agent:** Canonical section names and order, and the method inline ([5a90f48](https://github.com/NamesMT/nuxt-modern-cropper/commit/5a90f48))
+- **agents:** Bound code-comment length, not just its topic ([24c304a](https://github.com/NamesMT/nuxt-modern-cropper/commit/24c304a))
+- Re-baseline agent docs onto canonical blocks ([aabb54e](https://github.com/NamesMT/nuxt-modern-cropper/commit/aabb54e))
+
+### ✅ Tests
+
+- **release:** Distinguish invalid versions from non-increasing updates ([2752989](https://github.com/NamesMT/nuxt-modern-cropper/commit/2752989))
+
+#### ⚠️ Breaking Changes
+
+- ⚠️  Support Nuxt 4 SSR imports and ship typed ESM with module-builder 1 ([f76d899](https://github.com/NamesMT/nuxt-modern-cropper/commit/f76d899))
+
+### ❤️ Contributors
+
+- Trung Dang ([@NamesMT](https://github.com/NamesMT))
+- Codex
+- NamesMT ([@NamesMT](https://github.com/NamesMT))
+
 ## v1.7.1
 
 [compare changes](https://github.com/NamesMT/nuxt-modern-cropper/compare/v1.7.0...v1.7.1)
