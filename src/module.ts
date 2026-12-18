@@ -1,10 +1,11 @@
+import type { NuxtModule } from '@nuxt/schema'
 import { defineNuxtModule, addComponent } from '@nuxt/kit'
 
 // Module options TypeScript interface definition
 // eslint-disable-next-line @typescript-eslint/no-empty-object-type
 export interface ModuleOptions {}
 
-export default defineNuxtModule<ModuleOptions>({
+const modernCropper: NuxtModule<ModuleOptions> = defineNuxtModule<ModuleOptions>({
   meta: {
     name: 'nuxt-modern-cropper',
     configKey: 'modernCropper',
@@ -13,9 +14,10 @@ export default defineNuxtModule<ModuleOptions>({
   setup() {
     addComponent({
       name: 'ModernCropper',
-      export: 'ModernCropper',
       filePath: 'vue-modern-cropper',
       mode: 'client',
     })
   },
 })
+
+export default modernCropper

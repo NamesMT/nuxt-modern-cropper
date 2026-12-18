@@ -1,6 +1,6 @@
 # AGENTS.md
 
-`nuxt-modern-cropper` is a Nuxt 3 module wrapping [vue-modern-cropper](https://github.com/NamesMT/vue-modern-cropper) (a wrapper over `cropperjs` v2). It registers `<ModernCropper />` client-only via `addComponent`; the npm package ships only `dist` (`files: ["dist"]`).
+`nuxt-modern-cropper` is a Nuxt 4 module wrapping [vue-modern-cropper](https://github.com/NamesMT/vue-modern-cropper) (a wrapper over `cropperjs` v2). It registers `<ModernCropper />` client-only via `addComponent`; the npm package ships only `dist` (`files: ["dist"]`).
 
 ## Docs
 
@@ -31,12 +31,12 @@ pnpm run release:check 1.8.0   # validate a version against package.json
 pnpm run release:preview  # print the changelog the next release would get
 ```
 
-No `check`/`quickcheck` script. CI runs `lint`, and `dev:prepare` then `pnpm test`; the release gate is `lint && test:types && vitest run`.
+`pnpm run check` verifies release versions and runs ESLint. CI also prepares Nuxt, checks types and runs the SSR test.
 
 ## Structure
 
 - `src/module.ts` — `defineNuxtModule` with `configKey: 'modernCropper'`; the `addComponent` call points at
-  `vue-modern-cropper`'s `ModernCropper` with `mode: 'client'`.
+  `vue-modern-cropper`’s default export with `mode: 'client'`. The server placeholder has no named export.
 - `src/runtime/server/tsconfig.json` — the only runtime file; there is no runtime plugin or component.
 - `test/basic.test.ts` — `@nuxt/test-utils/e2e` test over `test/fixtures/basic/**`, a minimal Nuxt app whose
   `nuxt.config.ts` imports the module from `../../../src/module`.
@@ -76,7 +76,7 @@ No `check`/`quickcheck` script. CI runs `lint`, and `dev:prepare` then `pnpm tes
   confident one that is wrong.
 - **Missing recall of this repo?** Read this file, `.agentDocs/` and `git log` before acting, then ask
   1–3 focused questions rather than guessing at intent.
-- Here `test/basic.test.ts` only asserts the fixture page renders, so a green suite says very little.
+- The SSR test builds an explicit `#components` import and checks the server response. Use the playground to verify browser hydration.
 
 ## Conciseness
 

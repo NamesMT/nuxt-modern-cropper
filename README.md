@@ -7,7 +7,7 @@
 
 Power-packed wrapper over `cropperjs` (v2).
 
-This package is a Nuxt module wrapper over [vue-modern-cropper](https://github.com/NamesMT/vue-modern-cropper), for more information and examples check it's repo.
+Registers [vue-modern-cropper](https://github.com/NamesMT/vue-modern-cropper) as a client-only component. This version targets Nuxt 4 and ships an ES module. Replace direct imports of `dist/module.cjs` with the package name.
 
 ## Table of Contents
 <details>
@@ -27,7 +27,7 @@ This package is a Nuxt module wrapper over [vue-modern-cropper](https://github.c
 
 ### Install & Setup
 ```sh
-pnpm add -D nuxt-modern-cropper vue-modern-cropper
+pnpm add -D nuxt-modern-cropper vue-modern-cropper cropperjs@^2
 ```
 
 Add `nuxt-modern-cropper` to your Nuxt config file:
@@ -43,14 +43,16 @@ export default defineNuxtConfig({
 
 That's it! You can now use `<ModernCropper />` in your Nuxt app ✨
 
->To infer the type of the component for `ref` creation, make sure to use `import type` to avoid build error, because the module is client-only.
-```ts
-import type { ModernCropper } from '#components'
+With Vue 3.5 or later, use a template ref to access the cropper after hydration.
 
-const cropperRef = ref<InstanceType<typeof ModernCropper>>()
+```vue
+<script setup lang="ts">
+const cropper = useTemplateRef('cropper')
+</script>
 
-// Or better, use `useTemplateRef` to automatically infer the type (vue 3.5+)
-const cropperRef = useTemplateRef('cropperRef')
+<template>
+  <ModernCropper ref="cropper" src="/photo.jpg" />
+</template>
 ```
 
 ## Contribution

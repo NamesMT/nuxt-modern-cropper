@@ -7,9 +7,10 @@ describe('ssr', async () => {
     rootDir: fileURLToPath(new URL('./fixtures/basic', import.meta.url)),
   })
 
-  it('renders the index page', async () => {
-    // Get response to a server-rendered page with `$fetch`.
+  it('resolves the registered component but leaves its DOM to the client', async () => {
     const html = await $fetch('/')
-    expect(html).toContain('<div>basic</div>')
+    expect(html).toContain('<h1>Cropper fixture</h1>')
+    expect(html).not.toContain('modern-cropper__wrapper')
+    expect(html).not.toContain('<cropper-canvas')
   })
 })
