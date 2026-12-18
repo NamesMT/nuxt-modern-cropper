@@ -42,6 +42,7 @@
     "dev": "nuxi dev playground",
     "dev:build": "nuxi build playground",
     "dev:prepare": "nuxt-module-build build --stub && nuxt-module-build prepare && nuxi prepare playground",
+    "check": "node scripts/verify-release.mjs && pnpm run lint",
     "lint": "eslint .",
     "test": "vitest run",
     "test:watch": "vitest watch",
@@ -64,6 +65,7 @@
     "eslint": "^10.10.0",
     "nuxi": "3.24.1",
     "nuxt": "~3.19.3",
+    "semver": "^7.8.5",
     "typescript": "^5.9.3",
     "vitest": "^3.2.7",
     "vue-tsc": "^2.2.12"
