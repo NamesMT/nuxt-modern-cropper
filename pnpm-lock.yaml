@@ -181,7 +181,7 @@ importers:
         specifier: ^4.7.1
         version: 4.7.1
       vue-modern-cropper:
-        specifier: ^1
+        specifier: '>=1.0.0 <1.9.0 || ^1.9.1'
         version: 1.8.1(cropperjs@2.3.1)
     devDependencies:
       '@nuxt/cli':

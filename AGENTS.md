@@ -52,7 +52,8 @@ pnpm run release:preview  # print the changelog the next release would get
 - Conventional commits (`feat:`, `fix:`, `chore:`, …) — the changelog is derived from them.
 - ESLint (`@nuxt/eslint-config`) owns lint and formatting — run `pnpm run lint` before claiming a change is clean.
 - TypeScript throughout, ESM only (`"type": "module"`), pnpm 12 (`packageManager`).
-- `vue-modern-cropper@^1` is a required peer dependency — a consuming app must install both.
+- `vue-modern-cropper` v1 is a required peer dependency — a consuming app must install both. The range excludes
+  1.9.0, which breaks initial page loads.
 
 ## How to work here
 
@@ -109,4 +110,6 @@ Manual and version-first: dispatch **Actions → Release → Run workflow** with
 - The release workflow's `--clean` requires a clean `git status`; `dev:prepare` only writes gitignored dirs
   (`.nuxt`, `playground/.nuxt`, `dist`), so it does not trip that check.
 - No local `vue-modern-cropper` workspace entry exists: `dev:prepare`, the playground and the e2e fixture all
-  resolve the required peer from the *published* `^1` in the lockfile, not from your checkout.
+  resolve the required peer from the *published* version in the lockfile, not from your checkout. After each
+  `vue-modern-cropper` release, run `pnpm update vue-modern-cropper` here and commit the lockfile, or the tests
+  keep checking the old version.
