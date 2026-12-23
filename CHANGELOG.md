@@ -1,6 +1,32 @@
 # Changelog
 
 
+## v2.0.1
+
+[compare changes](https://github.com/NamesMT/nuxt-modern-cropper/compare/v2.0.0...v2.0.1)
+
+### 🩹 Fixes
+
+- Exclude vue-modern-cropper 1.9.0, which breaks initial page loads ([49f88d9](https://github.com/NamesMT/nuxt-modern-cropper/commit/49f88d9))
+
+### 🏡 Chore
+
+- Test against vue-modern-cropper 1.9.1 ([306f7c3](https://github.com/NamesMT/nuxt-modern-cropper/commit/306f7c3))
+
+### ✅ Tests
+
+- Load the cropper in a real browser ([508c00e](https://github.com/NamesMT/nuxt-modern-cropper/commit/508c00e))
+
+### 🤖 CI
+
+- Check npm provenance metadata and support guarded publish-only retries ([c83de5d](https://github.com/NamesMT/nuxt-modern-cropper/commit/c83de5d))
+- Update Node actions and limit checkout credentials to read-only fetches ([c7603ae](https://github.com/NamesMT/nuxt-modern-cropper/commit/c7603ae))
+
+### ❤️ Contributors
+
+- NamesMT ([@NamesMT](https://github.com/NamesMT))
+- Trung Dang ([@NamesMT](https://github.com/NamesMT))
+
 ## v2.0.0
 
 [compare changes](https://github.com/NamesMT/nuxt-modern-cropper/compare/v1.7.1...v2.0.0)
