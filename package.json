@@ -70,7 +70,7 @@
     "vue-tsc": "^3.4.3"
   },
   "peerDependencies": {
-    "vue-modern-cropper": "^1"
+    "vue-modern-cropper": ">=1.0.0 <1.9.0 || ^1.9.1"
   },
   "peerDependenciesMeta": {
     "vue-modern-cropper": {
