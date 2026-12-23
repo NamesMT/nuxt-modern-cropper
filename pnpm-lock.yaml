@@ -182,7 +182,7 @@ importers:
         version: 4.7.1
       vue-modern-cropper:
         specifier: '>=1.0.0 <1.9.0 || ^1.9.1'
-        version: 1.8.1(cropperjs@2.3.1)
+        version: 1.9.1(cropperjs@2.3.1)(vue@3.5.48(typescript@5.9.3))
     devDependencies:
       '@nuxt/cli':
         specifier: ^4.2.0
@@ -4864,10 +4864,11 @@ packages:
     peerDependencies:
       eslint: ^8.57.0 || ^9.0.0 || ^10.0.0
 
-  vue-modern-cropper@1.8.1:
-    resolution: {integrity: sha512-zF4qwx3mGaJLFoj2i6cbgxIs7wtQHT5QdQpMotpa3U0MQqTsfGPN3vJQRBX6KOTCw+Lgrf4r/dbE2MCTBWc8MA==}
+  vue-modern-cropper@1.9.1:
+    resolution: {integrity: sha512-LpjImDRoltZjbS/XIdhOcFaz/zbSNg5zQ6enbawsNQdHpx9ZwrOyUvQorKbBbcb3B6R6l9BG1KJQ+q3ykWM78g==}
     peerDependencies:
       cropperjs: ^2.0.0
+      vue: ^3.5.0
 
   vue-router@5.7.5:
     resolution: {integrity: sha512-2YSXFB/NjIGlWH47gca4tnNlxDWJkK7pcFRvHZMCCiBY3oVWQ4Yk6l2DtP22Bw8Qy5ZPVgYS4+04TaOTPsWiVQ==}
@@ -10137,9 +10138,10 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  vue-modern-cropper@1.8.1(cropperjs@2.3.1):
+  vue-modern-cropper@1.9.1(cropperjs@2.3.1)(vue@3.5.48(typescript@5.9.3)):
     dependencies:
       cropperjs: 2.3.1
+      vue: 3.5.48(typescript@5.9.3)
 
   vue-router@5.7.5(@vue/compiler-sfc@3.5.48)(esbuild@0.28.2)(rolldown@1.5.1)(rollup@4.71.1)(vite@8.4.4)(vue@3.5.48(typescript@5.9.3)):
     dependencies:
