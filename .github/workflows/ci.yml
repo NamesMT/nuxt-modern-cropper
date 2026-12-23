@@ -57,5 +57,8 @@ jobs:
       - name: Check module and playground types
         run: pnpm run test:types
 
+      - name: Install Chromium
+        run: pnpm exec playwright-core install --with-deps --only-shell chromium
+
       - name: Test
         run: pnpm test

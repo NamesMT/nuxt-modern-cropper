@@ -31,7 +31,7 @@ pnpm run release:check 1.8.0   # validate a version against package.json
 pnpm run release:preview  # print the changelog the next release would get
 ```
 
-`pnpm run check` verifies release versions and runs ESLint. CI also prepares Nuxt, checks types and runs the SSR test.
+`pnpm run check` verifies release versions and runs ESLint. CI also prepares Nuxt, checks types, installs Chromium and runs the e2e suite.
 
 ## Structure
 
@@ -40,6 +40,8 @@ pnpm run release:preview  # print the changelog the next release would get
 - `src/runtime/server/tsconfig.json` — the only runtime file; there is no runtime plugin or component.
 - `test/basic.test.ts` — `@nuxt/test-utils/e2e` test over `test/fixtures/basic/**`, a minimal Nuxt app whose
   `nuxt.config.ts` imports the module from `../../../src/module`.
+- `test/hydration.test.ts` — loads the same fixture in Chromium. Install it once with
+  `pnpm exec playwright-core install --with-deps chromium`; without it, run `pnpm exec vitest run test/basic.test.ts`.
 - `playground/**` — the dev app; its `nuxt.config.ts` loads the module from `../src/module`.
 - `.github/workflows/ci.yml` — push/PR to `main`, on Node 22: a lint job and a test job (`dev:prepare` then `pnpm test`).
 - `.github/workflows/release.yml` — manual, version-first release on Node 24 (see below).
@@ -76,7 +78,8 @@ pnpm run release:preview  # print the changelog the next release would get
   confident one that is wrong.
 - **Missing recall of this repo?** Read this file, `.agentDocs/` and `git log` before acting, then ask
   1–3 focused questions rather than guessing at intent.
-- The SSR test builds an explicit `#components` import and checks the server response. Use the playground to verify browser hydration.
+- The SSR test only checks the server response. Client components render differently while hydrating, so check
+  changes with a full page load (`test/hydration.test.ts` or the playground), not only client-side navigation.
 
 ## Conciseness
 
