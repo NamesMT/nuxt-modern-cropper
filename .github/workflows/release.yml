@@ -107,8 +107,12 @@ jobs:
         # `.nuxt` types and the stubbed build from `dev:prepare`
         run: pnpm run dev:prepare
 
+      - name: Install Chromium for the hydration test
+        if: ${{ !inputs.publish-only }}
+        run: pnpm exec playwright-core install --with-deps --only-shell chromium
+
       - name: Lint, types and tests
-        run: pnpm run check && pnpm run test:types && pnpm exec vitest run
+        run: pnpm run check && pnpm run test:types && pnpm exec vitest run ${{ inputs.publish-only && '--exclude test/hydration.test.ts' || '' }}
 
       - name: Build and validate the npm tarball
         run: |

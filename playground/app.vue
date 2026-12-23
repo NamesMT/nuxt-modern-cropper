@@ -21,14 +21,12 @@ onMounted(async () => {
 <template>
   <div>
     Nuxt module playground!
-    <ClientOnly>
-      <ModernCropper
-        ref="cropper"
-        :pass-through="{
-          canvas: { attributes: { background: false } },
-        }"
-        src="https://i.imgur.com/DkRVUyG.png"
-      />
-    </ClientOnly>
+    <ModernCropper
+      ref="cropper"
+      :pass-through="{
+        canvas: { attributes: { background: false } },
+      }"
+      src="https://i.imgur.com/DkRVUyG.png"
+    />
   </div>
 </template>

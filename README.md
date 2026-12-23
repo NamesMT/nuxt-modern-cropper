@@ -76,7 +76,8 @@ const cropper = useTemplateRef('cropper')
   # Run ESLint
   pnpm run lint
   
-  # Run Vitest
+  # Run Vitest (the hydration test needs Chromium)
+  pnpm exec playwright-core install --with-deps chromium
   pnpm run test
   pnpm run test:watch
   
