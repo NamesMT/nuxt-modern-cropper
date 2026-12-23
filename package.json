@@ -46,7 +46,7 @@
     "test:watch": "vitest watch",
     "test:types": "vue-tsc --noEmit && cd playground && vue-tsc --noEmit",
     "release:check": "node scripts/check-release-version.mjs",
-    "release:preview": "pnpm dlx changelogen@latest"
+    "release:preview": "changelogen"
   },
   "dependencies": {
     "@nuxt/kit": "^4.7.1",
